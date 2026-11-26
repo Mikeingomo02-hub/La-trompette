@@ -1,1 +1,253 @@
+<!DOCTYPE html>
 
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>La Trompette - Contributions</title>
+
+<style>
+
+* {
+
+  box-sizing: border-box;
+
+}
+
+body {
+
+  margin: 0;
+
+  font-family: Arial, sans-serif;
+
+  background: #f3f5f2;
+
+  color: #183321;
+
+}
+
+header {
+
+  background: #174b2b;
+
+  color: white;
+
+  text-align: center;
+
+  padding: 30px 15px;
+
+}
+
+header h1 {
+
+  margin: 0;
+
+  font-size: 27px;
+
+}
+
+header p {
+
+  margin-bottom: 0;
+
+}
+
+.container {
+
+  max-width: 500px;
+
+  margin: 25px auto;
+
+  padding: 20px;
+
+}
+
+.card {
+
+  background: white;
+
+  padding: 22px;
+
+  border-radius: 15px;
+
+  box-shadow: 0 3px 12px #00000012;
+
+}
+
+h2 {
+
+  text-align: center;
+
+  color: #174b2b;
+
+}
+
+label {
+
+  display: block;
+
+  margin-top: 17px;
+
+  font-weight: bold;
+
+}
+
+input, select {
+
+  width: 100%;
+
+  padding: 14px;
+
+  margin-top: 8px;
+
+  border: 1px solid #ccc;
+
+  border-radius: 8px;
+
+  font-size: 16px;
+
+}
+
+button {
+
+  width: 100%;
+
+  padding: 15px;
+
+  margin-top: 22px;
+
+  background: #174b2b;
+
+  color: white;
+
+  border: none;
+
+  border-radius: 8px;
+
+  font-size: 17px;
+
+  font-weight: bold;
+
+}
+
+footer {
+
+  text-align: center;
+
+  padding: 20px;
+
+  color: #666;
+
+  font-size: 13px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>LA TROMPETTE</h1>
+
+<p>Espace de contributions</p>
+
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Faire une contribution</h2>
+
+<label>Type de contribution</label>
+
+<select id="categorie">
+
+<option value="">Choisir une catégorie</option>
+
+<option>Dîme</option>
+
+<option>Offrande</option>
+
+<option>Action de grâce</option>
+
+<option>Contribution spéciale</option>
+
+</select>
+
+<label>Nom complet</label>
+
+<input type="text" id="nom" placeholder="Votre nom">
+
+<label>Montant (FC)</label>
+
+<input type="number" id="montant" placeholder="Ex : 10000" min="1">
+
+<label>Mode de paiement</label>
+
+<select id="paiement">
+
+<option value="">Choisir un moyen de paiement</option>
+
+<option>M-Pesa</option>
+
+<option>Airtel Money</option>
+
+</select>
+
+<button onclick="confirmer()">Continuer</button>
+
+<p id="message"></p>
+
+</div>
+
+</div>
+
+<footer>
+
+Ministère Évangélique La Trompette
+
+</footer>
+
+<script>
+
+function confirmer() {
+
+  const categorie = document.getElementById("categorie").value;
+
+  const nom = document.getElementById("nom").value.trim();
+
+  const montant = document.getElementById("montant").value;
+
+  const paiement = document.getElementById("paiement").value;
+
+  const message = document.getElementById("message");
+
+  if (!categorie || !nom || !montant || Number(montant) <= 0 || !paiement) {
+
+    message.textContent = "Veuillez remplir tous les champs correctement.";
+
+    message.style.color = "red";
+
+    return;
+
+  }
+
+  message.textContent = "Informations enregistrées pour préparation du paiement. Aucun paiement n'a encore été effectué.";
+
+  message.style.color = "#174b2b";
+
+}
+
+</script>
+
+</body>
+
+</html>
