@@ -1,525 +1,247 @@
 
-
 <!DOCTYPE html>
-
 <html lang="fr">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>La Trompette - Contributions</title>
-
 <style>
-
 * { box-sizing: border-box; }
-
-body {
-
-  margin: 0;
-
-  font-family: Arial, sans-serif;
-
-  background: #f3f5f2;
-
-  color: #183321;
-
-}
-
-header {
-
-  background: #174b2b;
-
-  color: white;
-
-  text-align: center;
-
-  padding: 30px 15px;
-
-}
-
+body { margin: 0; font-family: Arial, sans-serif; background: #f3f5f2; color: #183321; }
+header { background: #174b2b; color: white; text-align: center; padding: 30px 15px; }
 header h1 { margin: 0; font-size: 27px; }
-
 header p { margin-bottom: 0; }
-
-.container {
-
-  max-width: 500px;
-
-  margin: 25px auto;
-
-  padding: 20px;
-
-}
-
-.card {
-
-  background: white;
-
-  padding: 22px;
-
-  border-radius: 15px;
-
-  box-shadow: 0 3px 12px #00000012;
-
-}
-
+.container { max-width: 500px; margin: 25px auto; padding: 20px; }
+.card { background: white; padding: 22px; border-radius: 15px; box-shadow: 0 3px 12px #00000012; }
 h2 { text-align: center; color: #174b2b; }
-
-label {
-
-  display: block;
-
-  margin-top: 17px;
-
-  font-weight: bold;
-
-}
-
-input, select {
-
-  width: 100%;
-
-  padding: 14px;
-
-  margin-top: 8px;
-
-  border: 1px solid #ccc;
-
-  border-radius: 8px;
-
-  font-size: 16px;
-
-  color: #183321;
-
-  background: white;
-
-}
-
-.payment-options {
-
-  display: grid;
-
-  grid-template-columns: 1fr 1fr;
-
-  gap: 12px;
-
-  margin-top: 10px;
-
-}
-
-.payment-option {
-
-  border: 2px solid #ddd;
-
-  border-radius: 10px;
-
-  padding: 14px 8px;
-
-  text-align: center;
-
-  cursor: pointer;
-
-  background: white;
-
-  color: #183321;
-
-}
-
-.payment-option input {
-
-  width: auto;
-
-  margin: 0 0 8px;
-
-}
-
+label { display: block; margin-top: 17px; font-weight: bold; }
+input, select { width: 100%; padding: 14px; margin-top: 8px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; color: #183321; background: #fff; }
+input::placeholder { color: #777; opacity: 1; }
+.payment-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+.payment-option { border: 2px solid #ddd; border-radius: 10px; padding: 14px 8px; text-align: center; cursor: pointer; font-weight: bold; background: #fff; color: #183321; margin: 0; }
+.payment-option input { width: auto; margin: 0 0 8px; accent-color: #174b2b; }
 .payment-option span { display: block; }
-
-.mpesa { border-color: #159447; }
-
-.airtel { border-color: #d71920; }
-
-.hidden { display: none; }
-
-button {
-
-  width: 100%;
-
-  padding: 15px;
-
-  margin-top: 22px;
-
-  background: #174b2b;
-
-  color: white;
-
-  border: none;
-
-  border-radius: 8px;
-
-  font-size: 17px;
-
-  font-weight: bold;
-
-  cursor: pointer;
-
-}
-
-#message {
-
-  margin-top: 18px;
-
-  line-height: 1.5;
-
-}
-
-.transfer-details {
-
-  margin-top: 18px;
-
-  padding: 16px;
-
-  background: #f3f5f2;
-
-  border-left: 4px solid #174b2b;
-
-  border-radius: 8px;
-
-  line-height: 1.7;
-
-  overflow-wrap: anywhere;
-
-}
-
+.payment-option.mpesa { border-color: #159447; }
+.payment-option.airtel { border-color: #d71920; }
+.payment-option.selected { background: #f0f7f1; box-shadow: 0 0 0 2px #174b2b22; }
+.hidden { display: none !important; }
+button { width: 100%; padding: 15px; margin-top: 22px; background: #174b2b; color: white; border: none; border-radius: 8px; font-size: 17px; font-weight: bold; cursor: pointer; }
+button:active { opacity: .85; }
+#message, #paymentStatus { margin-top: 18px; line-height: 1.5; overflow-wrap: anywhere; }
+.transfer-details { margin-top: 18px; padding: 16px; background: #f3f5f2; border-left: 4px solid #174b2b; border-radius: 8px; line-height: 1.6; overflow-wrap: anywhere; }
 .transfer-details strong { color: #174b2b; }
-
-.note {
-
-  font-size: 13px;
-
-  color: #555;
-
-  line-height: 1.5;
-
-}
-
-footer {
-
-  text-align: center;
-
-  padding: 20px;
-
-  color: #666;
-
-  font-size: 13px;
-
-}
-
+.action-button { margin-top: 12px; }
+.action-button.secondary { background: #fff; color: #174b2b; border: 2px solid #174b2b; }
+#paymentStatus { font-weight: bold; }
+.note { font-size: 13px; color: #555; line-height: 1.5; }
+footer { text-align: center; padding: 20px; color: #666; font-size: 13px; }
 </style>
-
 </head>
-
 <body>
-
 <header>
-
   <h1>LA TROMPETTE</h1>
-
   <p>Espace de contributions</p>
-
 </header>
 
 <div class="container">
+  <div class="card">
+    <h2>Faire une contribution</h2>
 
-<div class="card">
-
-  <h2>Faire une contribution</h2>
-
-  <label for="categorie">Type de contribution</label>
-
-  <select id="categorie">
-
-    <option value="">Choisir une catégorie</option>
-
-    <option>Dîme</option>
-
-    <option>Offrande</option>
-
-    <option>Action de grâce</option>
-
-    <option>Contribution spéciale</option>
-
-  </select>
-
-  <label for="nom">Nom complet</label>
-
-  <input type="text" id="nom" placeholder="Votre nom">
-
-  <label>Mode de paiement</label>
-
-  <div class="payment-options">
-
-    <label class="payment-option mpesa">
-
-      <input type="radio" name="paiement" value="M-Pesa">
-
-      <span>M-Pesa</span>
-
-    </label>
-
-    <label class="payment-option airtel">
-
-      <input type="radio" name="paiement" value="Airtel Money">
-
-      <span>Airtel Money</span>
-
-    </label>
-
-  </div>
-
-  <div id="currencySection" class="hidden">
-
-    <label for="devise">Choisir la devise</label>
-
-    <select id="devise">
-
-      <option value="">Choisir FC ou USD</option>
-
-      <option value="FC">Franc congolais (FC)</option>
-
-      <option value="USD">Dollar américain (USD)</option>
-
+    <label for="categorie">Type de contribution</label>
+    <select id="categorie">
+      <option value="">Choisir une catégorie</option>
+      <option value="Dîme">Dîme</option>
+      <option value="Offrande">Offrande</option>
+      <option value="Action de grâce">Action de grâce</option>
+      <option value="Contribution spéciale">Contribution spéciale</option>
     </select>
 
+    <label for="nom">Nom complet</label>
+    <input type="text" id="nom" placeholder="Votre nom" autocomplete="name">
+
+    <label>Mode de paiement</label>
+    <div class="payment-options">
+      <label class="payment-option mpesa" id="mpesaLabel">
+        <input type="radio" name="paiement" value="M-Pesa">
+        <span>M-Pesa</span>
+      </label>
+      <label class="payment-option airtel" id="airtelLabel">
+        <input type="radio" name="paiement" value="Airtel Money">
+        <span>Airtel Money</span>
+      </label>
+    </div>
+
+    <div id="currencySection" class="hidden">
+      <label for="devise">Choisir la devise</label>
+      <select id="devise">
+        <option value="">Choisir FC ou USD</option>
+        <option value="FC">Franc congolais (FC)</option>
+        <option value="USD">Dollar américain (USD)</option>
+      </select>
+    </div>
+
+    <div id="amountSection" class="hidden">
+      <label for="montant">Montant (<span id="currencyLabel">FC</span>)</label>
+      <input type="number" id="montant" placeholder="Saisir le montant" min="1" step="any" inputmode="decimal">
+    </div>
+
+    <button type="button" id="continueButton">Continuer</button>
+    <p id="message" role="status" aria-live="polite"></p>
+    <div id="transferDetails" class="transfer-details hidden" aria-live="polite"></div>
+    <p class="note">Cette page affiche les coordonnées pour effectuer un transfert manuel. Elle ne réalise pas le paiement et ne confirme pas automatiquement sa réception. Ne partagez jamais votre code PIN ou code OTP.</p>
   </div>
-
-  <div id="amountSection" class="hidden">
-
-    <label for="montant">
-
-      Montant (<span id="currencyLabel">FC</span>)
-
-    </label>
-
-    <input type="number" id="montant"
-
-      placeholder="Saisir le montant" min="1" step="any">
-
-  </div>
-
-  <button type="button" id="continueButton">
-
-    Continuer
-
-  </button>
-
-  <p id="message"></p>
-
-  <div id="transferDetails" class="transfer-details hidden"></div>
-
-  <p class="note">
-
-    Cette page affiche les coordonnées pour effectuer un transfert manuel.
-
-    Elle ne réalise pas le paiement et ne confirme pas automatiquement sa réception.
-
-  </p>
-
 </div>
 
-</div>
-
-<footer>
-
-Ministère Évangélique La Trompette
-
-</footer>
+<footer>Ministère Évangélique La Trompette</footer>
 
 <script>
+(function () {
+  const byId = (id) => document.getElementById(id);
+  const currencySection = byId('currencySection');
+  const amountSection = byId('amountSection');
+  const currencySelect = byId('devise');
+  const amountInput = byId('montant');
+  const message = byId('message');
+  const transferDetails = byId('transferDetails');
 
-const paymentRadios =
+  function show(element) { element.classList.remove('hidden'); }
+  function hide(element) { element.classList.add('hidden'); }
 
-  document.querySelectorAll('input[name="paiement"]');
-
-const currencySection =
-
-  document.getElementById('currencySection');
-
-const amountSection =
-
-  document.getElementById('amountSection');
-
-const currencySelect =
-
-  document.getElementById('devise');
-
-const amountInput =
-
-  document.getElementById('montant');
-
-const message =
-
-  document.getElementById('message');
-
-const transferDetails =
-
-  document.getElementById('transferDetails');
-
-paymentRadios.forEach(radio => {
-
-  radio.addEventListener('change', () => {
-
-    currencySection.classList.remove('hidden');
-
-    amountSection.classList.add('hidden');
-
+  function clearAfterProviderChange() {
     currencySelect.value = '';
-
     amountInput.value = '';
-
-    transferDetails.classList.add('hidden');
-
+    hide(amountSection);
+    hide(transferDetails);
     message.textContent = '';
+    show(currencySection);
+  }
 
+  document.querySelectorAll('input[name="paiement"]').forEach(function (radio) {
+    radio.addEventListener('change', function () {
+      document.querySelectorAll('.payment-option').forEach(function (label) {
+        label.classList.remove('selected');
+      });
+      radio.closest('.payment-option').classList.add('selected');
+      clearAfterProviderChange();
+    });
   });
 
-});
+  currencySelect.addEventListener('change', function () {
+    amountInput.value = '';
+    hide(transferDetails);
+    message.textContent = '';
 
-currencySelect.addEventListener('change', () => {
+    if (currencySelect.value) {
+      byId('currencyLabel').textContent = currencySelect.value;
+      show(amountSection);
+    } else {
+      hide(amountSection);
+    }
+  });
 
-  if (currencySelect.value) {
+  byId('continueButton').addEventListener('click', function () {
+    hide(transferDetails);
 
-    amountSection.classList.remove('hidden');
+    const categorie = byId('categorie').value;
+    const nom = byId('nom').value.trim();
+    const selectedPayment = document.querySelector('input[name="paiement"]:checked');
+    const devise = currencySelect.value;
+    const montantText = amountInput.value.trim();
+    const montant = Number(montantText);
 
-    document.getElementById('currencyLabel').textContent =
+    if (!categorie || !nom || !selectedPayment || !devise || !montantText || !Number.isFinite(montant) || montant <= 0) {
+      message.textContent = 'Veuillez compléter la catégorie, le nom, le moyen de paiement, la devise et un montant supérieur à zéro.';
+      message.style.color = '#b00020';
 
-      currencySelect.value;
+      if (!selectedPayment) message.textContent += ' Choisissez M-Pesa ou Airtel Money.';
+      else if (!devise) message.textContent += ' Choisissez FC ou USD.';
+      else if (!montantText || !Number.isFinite(montant) || montant <= 0) message.textContent += ' Saisissez le montant.';
 
-  } else {
+      return;
+    }
 
-    amountSection.classList.add('hidden');
+    const moyen = selectedPayment.value;
+    const numero = moyen === 'M-Pesa' ? '+243 815 083 282' : '+243 985 704 821';
+    const titulaire = 'Serge Lwanzu Magagasa';
 
+    const montantAffiche = devise === 'FC'
+      ? new Intl.NumberFormat('fr-FR').format(montant) + ' FC'
+      : new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(montant) + ' USD';
+
+    message.textContent = 'Voici les coordonnées à utiliser pour effectuer votre transfert :';
+    message.style.color = '#174b2b';
+
+    transferDetails.innerHTML =
+      '<strong>Récapitulatif de la contribution</strong><br>' +
+      'Catégorie : ' + escapeHtml(categorie) + '<br>' +
+      'Nom : ' + escapeHtml(nom) + '<br>' +
+      'Montant : <strong>' + escapeHtml(montantAffiche) + '</strong><br>' +
+      'Moyen de paiement : ' + escapeHtml(moyen) + '<br><br>' +
+      '<strong>Envoyer le paiement au numéro :</strong><br>' +
+      '<strong id="recipientNumber">' + numero + '</strong><br>' +
+      'Titulaire : ' + titulaire +
+      '<button type="button" class="action-button secondary" id="copyNumberButton">Copier le numéro</button>' +
+      '<button type="button" class="action-button" id="paymentDoneButton">J’ai effectué mon paiement</button>' +
+      '<p id="paymentStatus" role="status" aria-live="polite"></p>';
+
+    show(transferDetails);
+
+    byId('copyNumberButton').addEventListener('click', copyNumber);
+
+    byId('paymentDoneButton').addEventListener('click', function () {
+      const status = byId('paymentStatus');
+      status.textContent = 'Merci. Veuillez conserver le SMS ou la preuve de paiement et attendre la vérification par le ministère. Ce bouton ne confirme pas la réception des fonds.';
+      status.style.color = '#174b2b';
+    });
+  });
+
+  async function copyNumber() {
+    const number = byId('recipientNumber').textContent;
+    const status = byId('paymentStatus');
+
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(number);
+        status.textContent = 'Numéro copié. Collez-le dans votre application Mobile Money.';
+        status.style.color = '#174b2b';
+        return;
+      }
+    } catch (error) {}
+
+    const temp = document.createElement('textarea');
+    temp.value = number;
+    temp.setAttribute('readonly', '');
+    temp.style.position = 'fixed';
+    temp.style.opacity = '0';
+    document.body.appendChild(temp);
+    temp.select();
+
+    let copied = false;
+    try {
+      copied = document.execCommand('copy');
+    } catch (error) {}
+
+    temp.remove();
+
+    status.textContent = copied
+      ? 'Numéro copié. Collez-le dans votre application Mobile Money.'
+      : 'Copie non disponible ici : maintenez le doigt sur le numéro pour le copier.';
+
+    status.style.color = copied ? '#174b2b' : '#b00020';
   }
 
-  amountInput.value = '';
-
-  transferDetails.classList.add('hidden');
-
-  message.textContent = '';
-
-});
-
-document.getElementById('continueButton')
-
-.addEventListener('click', () => {
-
-  const categorie =
-
-    document.getElementById('categorie').value;
-
-  const nom =
-
-    document.getElementById('nom').value.trim();
-
-  const paiement =
-
-    document.querySelector('input[name="paiement"]:checked');
-
-  const devise = currencySelect.value;
-
-  const montant = Number(amountInput.value);
-
-  transferDetails.classList.add('hidden');
-
-  if (!categorie || !nom || !paiement || !devise ||
-
-      !amountInput.value || !Number.isFinite(montant) ||
-
-      montant <= 0) {
-
-    message.textContent =
-
-      'Veuillez remplir tous les champs et choisir un moyen de paiement, une devise et un montant valide.';
-
-    message.style.color = '#b00020';
-
-    return;
-
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, function (char) {
+      return ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      })[char];
+    });
   }
-
-  const moyen = paiement.value;
-
-  const numero = moyen === 'M-Pesa'
-
-    ? '+243 815 083 282'
-
-    : '+243 985 704 821';
-
-  const montantAffiche = devise === 'FC'
-
-    ? new Intl.NumberFormat('fr-FR').format(montant) + ' FC'
-
-    : new Intl.NumberFormat('en-US', {
-
-        minimumFractionDigits: 2,
-
-        maximumFractionDigits: 2
-
-      }).format(montant) + ' USD';
-
-  message.textContent =
-
-    'Voici les coordonnées à utiliser pour effectuer votre transfert :';
-
-  message.style.color = '#174b2b';
-
-  transferDetails.innerHTML = `
-
-    <strong>Récapitulatif de la contribution</strong><br>
-
-    Catégorie : ${escapeHtml(categorie)}<br>
-
-    Nom : ${escapeHtml(nom)}<br>
-
-    Montant : <strong>${escapeHtml(montantAffiche)}</strong><br>
-
-    Moyen de paiement : ${escapeHtml(moyen)}<br><br>
-
-    <strong>Envoyer le paiement au numéro :</strong><br>
-
-    <strong>${numero}</strong><br>
-
-    Titulaire : Serge Lwanzu Magagasa
-
-  `;
-
-  transferDetails.classList.remove('hidden');
-
-});
-
-function escapeHtml(value) {
-
-  return String(value).replace(/[&<>"']/g, char => ({
-
-    '&': '&amp;',
-
-    '<': '&lt;',
-
-    '>': '&gt;',
-
-    '"': '&quot;',
-
-    "'": '&#039;'
-
-  }[char]));
-
-}
-
+})();
 </script>
-
 </body>
-
 </html>
